@@ -7,7 +7,7 @@ export type BlogPost = {
   excerpt: string;
   category: string;
   coverImage: string | null;
-  coverColor: string;
+  coverImageAlt: string | null;
   readTime: string;
   body: string;
   published: boolean;
@@ -23,7 +23,7 @@ export async function getAllPublishedPosts(): Promise<BlogPost[]> {
       excerpt,
       category,
       "coverImage": coverImage.asset->url,
-      coverColor,
+      "coverImageAlt": coverImage.alt,
       readTime,
       "body": pt::text(body),
       published,
@@ -41,7 +41,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
       excerpt,
       category,
       "coverImage": coverImage.asset->url,
-      coverColor,
+      "coverImageAlt": coverImage.alt,
       readTime,
       "body": pt::text(body),
       published,

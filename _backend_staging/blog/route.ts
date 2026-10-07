@@ -29,7 +29,6 @@ export async function GET(req: NextRequest) {
           title: true,
           excerpt: true,
           category: true,
-          coverColor: true,
           readTime: true,
           published: true,
           publishedAt: true,
@@ -49,7 +48,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { slug, title, excerpt, category, body: content, coverColor, readTime, published } = body;
+    const { slug, title, excerpt, category, body: content, readTime, published } = body;
 
     if (!slug || !title || !content) {
       return NextResponse.json({ error: "slug, title, and body are required." }, { status: 400 });
@@ -62,7 +61,6 @@ export async function POST(req: NextRequest) {
         excerpt: excerpt || "",
         category: category || "General",
         body: content,
-        coverColor: coverColor || "#FF3D8F",
         readTime: readTime || "4 min",
         published: published ?? false,
         publishedAt: published ? new Date() : null,

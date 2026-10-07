@@ -7,7 +7,7 @@ type Tab = "blog" | "contacts" | "otps";
 
 type BlogPost = {
   id: string; slug: string; title: string; excerpt: string; category: string;
-  coverImage: string | null; coverColor: string; readTime: string;
+  coverImage: string | null; readTime: string;
   published: boolean; publishedAt: string | null; body?: string;
 };
 type Contact = {
@@ -145,7 +145,6 @@ function BlogEditor({ apiKey, post, onDone }: { apiKey: string; post: BlogPost |
     category: post?.category || "",
     body: post?.body || "",
     coverImage: post?.coverImage || "",
-    coverColor: post?.coverColor || "#FF3D8F",
     readTime: post?.readTime || "4 min",
     published: post?.published ?? false,
   });
@@ -197,7 +196,6 @@ function BlogEditor({ apiKey, post, onDone }: { apiKey: string; post: BlogPost |
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
         {field("Category", "category")}
         {field("Read Time", "readTime")}
-        {field("Cover Color", "coverColor", "color")}
       </div>
       {field("Cover Image Path", "coverImage")}
       {field("Body (paragraphs separated by blank lines)", "body", "text", 16)}

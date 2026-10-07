@@ -47,12 +47,15 @@ export default defineType({
       title: "Cover Image",
       type: "image",
       options: { hotspot: true },
-    }),
-    defineField({
-      name: "coverColor",
-      title: "Cover Color",
-      type: "string",
-      description: "Hex color for category badge (e.g. #FF3D8F)",
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative Text",
+          type: "string",
+          description:
+            "Describe the image for accessibility and SEO (shown if the image fails to load)",
+        }),
+      ],
     }),
     defineField({
       name: "readTime",

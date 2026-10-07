@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
       <section style={S("padding:96px 28px 64px;border-bottom:" + HAIR)}>
         <div style={S("max-width:720px;margin:0 auto")}>
           <div style={S("display:flex;align-items:center;gap:14px;margin-bottom:32px;flex-wrap:wrap")}>
-            <span style={{ ...S(`${MONO};font-size:10px;letter-spacing:0.16em;text-transform:uppercase;padding:5px 14px;border-radius:100px;border:1px solid`), color: post.coverColor, borderColor: post.coverColor + "44", background: post.coverColor + "12" }}>
+            <span style={S(`${MONO};font-size:10px;letter-spacing:0.16em;text-transform:uppercase;padding:5px 14px;border-radius:100px;border:1px solid rgba(244,243,241,0.25);color:rgba(244,243,241,0.8);background:rgba(244,243,241,0.08)`)}>
               {post.category}
             </span>
             <span style={S(`${MONO};font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,243,241,0.35)`)}>
