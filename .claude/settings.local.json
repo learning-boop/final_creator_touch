@@ -198,7 +198,16 @@
       "Bash(cd \"D:/creative_touch/creatortouch/creator-structure\" && npm run dev 2>&1 | head -20)",
       "Bash(ffprobe -v quiet -print_format json -show_format -show_streams \"D:/creative_touch/creatortouch/creator-structure/public/assets/videos/intro.mp4\" 2>&1)",
       "Bash(ls -la \"D:/creative_touch/creatortouch/creator-structure/public/assets/videos/intro.mp4\" && file \"D:/creative_touch/creatortouch/creator-structure/public/assets/videos/intro.mp4\" 2>/dev/null; powershell -Command \"\\(Get-Item 'D:\\\\creative_touch\\\\creatortouch\\\\creator-structure\\\\public\\\\assets\\\\videos\\\\intro.mp4'\\).Length\")",
-      "Bash(curl -s -o /dev/null -w \"HTTP: %{http_code}, Content-Type: %{content_type}, Size: %{size_download}\" http://localhost:3000/assets/videos/intro.mp4)"
+      "Bash(curl -s -o /dev/null -w \"HTTP: %{http_code}, Content-Type: %{content_type}, Size: %{size_download}\" http://localhost:3000/assets/videos/intro.mp4)",
+      "Bash(cd \"D:\\\\creative_touch\\\\creatortouch\\\\creator-structure\" && npx sanity login --provider google 2>&1)",
+      "Bash(cd \"D:\\\\creative_touch\\\\creatortouch\\\\creator-structure\" && npx sanity logout 2>&1 && npx sanity login --provider google 2>&1)",
+      "Bash(cd \"D:\\\\creative_touch\\\\creatortouch\\\\creator-structure\" && npx sanity debug --secrets 2>&1 | head -20)",
+      "Bash(cd \"D:\\\\creative_touch\\\\creatortouch\\\\creator-structure\" && npm run dev 2>&1)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000 2>&1)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/blog/ 2>&1)",
+      "Bash(curl -s http://localhost:3000/ 2>&1 | grep -o 'href=\"/blog/[^\"]*\"' | head -5)",
+      "Bash(curl -s http://localhost:3000/ 2>&1 | grep -oP 'src=\"https://cdn\\\\.sanity\\\\.[^\"]*\"' | head -5)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:3000/blog/why-your-business-needs-a-brand-not-just-a-logo/\" 2>&1)"
     ]
   }
 }

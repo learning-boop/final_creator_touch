@@ -15,7 +15,7 @@ export function initHomeFX(opts = {}) {
 
   let raf = 0, mx, my, rx = -100, ry = -100, sy = scrollY, syT = scrollY, vel = 0;
   let gl = null, zones = null, zonesDirty = true;
-  let curDot = null, curRing = null, curLab = null, indPrev = null, pre = null;
+  let curDot = null, curRing = null, curLab = null, indPrev = null;
 
   /* ---------- videos: React drops `muted`, retry play ---------- */
   const kick = () => document.querySelectorAll("video").forEach(v => {
@@ -79,132 +79,11 @@ export function initHomeFX(opts = {}) {
     requestAnimationFrame(step);
   });
 
-  /* ---------- preloader ---------- */
-  const afterPreloader = () => {
-    document.querySelectorAll("[data-hl]").forEach((el, i) => {
-      setTimeout(() => { el.style.transform = "translateY(0)"; }, 80 + i * 110);
-    });
-    runCounters();
-    // pixelation reveal — fixed canvas pinned over the hero h1
-    const h1 = document.querySelector("[data-hero-title]");
-    if (h1) {
-      const rect = h1.getBoundingClientRect();
-      const W = Math.round(rect.width);
-      const H = Math.round(rect.height);
-      if (W > 0 && H > 0) {
-        const cv = document.createElement("canvas");
-        cv.setAttribute("aria-hidden", "true");
-        cv.width = W;
-        cv.height = H;
-        cv.style.cssText = "position:fixed;left:" + rect.left + "px;top:" + rect.top + "px;width:" + W + "px;height:" + H + "px;pointer-events:none;z-index:9998";
-        document.body.appendChild(cv);
-        cleanups.push(() => cv.remove());
-        const ctx = cv.getContext("2d");
-        const BLOCK = 28;
-        const cols = Math.ceil(W / BLOCK) + 1;
-        const rows = Math.ceil(H / BLOCK) + 1;
-        const blocks = [];
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            blocks.push({ c, r, t: c / cols + r / rows * 0.6 + Math.random() * 0.4 });
-          }
-        }
-        const tMax = blocks.reduce((m, b) => b.t > m ? b.t : m, 0);
-        blocks.forEach(b => { b.t /= tMax; });
-        ctx.fillStyle = "#08090A";
-        ctx.fillRect(0, 0, W, H);
-        const DUR = 1050;
-        const t0 = performance.now();
-        const frame = (now) => {
-          const p = Math.min(1, (now - t0) / DUR);
-          ctx.clearRect(0, 0, W, H);
-          let any = false;
-          blocks.forEach(({ c, r, t }) => {
-            const bp = Math.max(0, Math.min(1, (p - t * 0.7) / 0.3));
-            if (bp >= 1) return;
-            any = true;
-            const s = BLOCK * (1 - bp * bp);
-            const cx = c * BLOCK + BLOCK / 2;
-            const cy = r * BLOCK + BLOCK / 2;
-            ctx.fillStyle = "#08090A";
-            ctx.fillRect(cx - s / 2, cy - s / 2, s, s);
-          });
-          if (any) requestAnimationFrame(frame);
-          else cv.remove();
-        };
-        requestAnimationFrame(frame);
-      }
-    }
-  };
-  const initPreloader = () => {
-    // Only show the intro video once ever (first visit)
-    const SEEN_KEY = "ct_intro_seen";
-    if (localStorage.getItem(SEEN_KEY)) {
-      afterPreloader();
-      return;
-    }
-
-    // Lock scroll to hero during preloader
-    window.scrollTo(0, 0);
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    const blockScroll = e => { e.preventDefault(); };
-    const blockKeys = e => {
-      const k = e.key;
-      if (k === " " || k === "ArrowDown" || k === "ArrowUp" ||
-          k === "PageDown" || k === "PageUp" || k === "Home" || k === "End") {
-        e.preventDefault();
-      }
-    };
-    window.addEventListener("wheel", blockScroll, { passive: false });
-    window.addEventListener("touchmove", blockScroll, { passive: false });
-    window.addEventListener("keydown", blockKeys, { passive: false });
-    const pinScroll = () => { window.scrollTo(0, 0); };
-    window.addEventListener("scroll", pinScroll);
-    const unlockScroll = () => {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-      window.removeEventListener("wheel", blockScroll);
-      window.removeEventListener("touchmove", blockScroll);
-      window.removeEventListener("keydown", blockKeys);
-      window.removeEventListener("scroll", pinScroll);
-    };
-    cleanups.push(unlockScroll);
-    pre = document.createElement("div");
-    pre.setAttribute("aria-hidden", "true");
-    pre.style.cssText = "position:fixed;inset:0;z-index:99999;background:#08090A;display:flex;align-items:center;justify-content:center";
-    const vid = document.createElement("video");
-    vid.src = "/assets/videos/intro.mp4";
-    vid.muted = true;
-    vid.defaultMuted = true;
-    vid.playsInline = true;
-    vid.autoplay = true;
-    vid.setAttribute("playsinline", "");
-    vid.setAttribute("muted", "");
-    vid.setAttribute("autoplay", "");
-    vid.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover";
-    pre.appendChild(vid);
-    document.body.appendChild(pre);
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      localStorage.setItem(SEEN_KEY, "1");
-      clearTimeout(ft);
-      pre.style.transition = "opacity .6s ease";
-      pre.style.opacity = "0";
-      unlockScroll();
-      afterPreloader();
-      setTimeout(() => { pre && pre.remove(); pre = null; }, 650);
-    };
-    // Try to play — use both autoplay attribute and JS .play()
-    vid.play().catch(() => { finish(); });
-    vid.addEventListener("ended", finish, { once: true });
-    // Safety fallback if video stalls
-    const ft = setTimeout(finish, 20000);
-    cleanups.push(() => { clearTimeout(ft); unlockScroll(); pre && pre.remove(); pre = null; });
-  };
-  initPreloader();
+  /* ---------- immediate reveal (no preloader) ---------- */
+  document.querySelectorAll("[data-hl]").forEach((el, i) => {
+    setTimeout(() => { el.style.transform = "translateY(0)"; }, 80 + i * 110);
+  });
+  runCounters();
 
   /* ---------- desktop-only pointer FX ---------- */
   if (hoverFine) {

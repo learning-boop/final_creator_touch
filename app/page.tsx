@@ -1,4 +1,5 @@
 import CreatorsTouchHome from "./_components/home/CreativeSearchHome";
+import { getAllPublishedPosts } from "@/lib/sanity-queries";
 
 export const metadata = {
   title: "Creators Touch Global — Web Design, Development & SEO, Vijayawada",
@@ -22,6 +23,16 @@ export const metadata = {
   },
 };
 
-export default function Page() {
-  return <CreatorsTouchHome />;
+export default async function Page() {
+  const posts = await getAllPublishedPosts();
+  const blogPosts = posts.slice(0, 6).map(p => ({
+    slug: p.slug,
+    cat: p.category,
+    title: p.title,
+    excerpt: p.excerpt,
+    date: p.publishedAt ? new Date(p.publishedAt).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "",
+    read: p.readTime || "4 min",
+    cover: p.coverImage || "",
+  }));
+  return <CreatorsTouchHome blogPosts={blogPosts} />;
 }

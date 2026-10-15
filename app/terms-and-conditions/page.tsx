@@ -37,7 +37,7 @@ const SECTIONS = [
   },
   {
     heading: "2. About Us",
-    body: `Creators Touch Global is a digital studio headquartered in Vijayawada, Andhra Pradesh, India, operating since 2008. We provide web design, web development, e-commerce solutions, SEO, digital marketing, branding, content creation, mobile application development, WhatsApp automation, CRM integration, and AI-powered solutions to businesses across India, the United Kingdom, UAE, Singapore, and the USA.\n\nRegistered Address: Vijayawada, Andhra Pradesh, India\nEmail: hello@creatorstouchglobal.com\nPhone: +91-98859-33339`,
+    body: `Creators Touch Global is a digital studio headquartered in Vijayawada, Andhra Pradesh, India, operating since 2008. We provide web design, web development, e-commerce solutions, SEO, digital marketing, branding, content creation, mobile application development, WhatsApp automation, CRM integration, and AI-powered solutions to businesses across India, the United Kingdom, UAE, Singapore, and the USA.\n\nRegistered Address: Vijayawada, Andhra Pradesh, India\nEmail: info@creatorstouchglobal.com\nPhone: +91-98859-33339`,
   },
   {
     heading: "3. Services",
@@ -97,7 +97,7 @@ const SECTIONS = [
   },
   {
     heading: "17. Contact Us",
-    body: `If you have any questions about these Terms and Conditions, please contact us:\n\nCreators Touch Global\nVijayawada, Andhra Pradesh, India\nEmail: hello@creatorstouchglobal.com\nPhone: +91-98859-33339\nWebsite: creatorstouchglobal.com`,
+    body: `If you have any questions about these Terms and Conditions, please contact us:\n\nCreators Touch Global\nVijayawada, Andhra Pradesh, India\nEmail: info@creatorstouchglobal.com\nPhone: +91-98859-33339\nWebsite: creatorstouchglobal.com`,
   },
 ];
 

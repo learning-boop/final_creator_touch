@@ -4,6 +4,6 @@ import BrandLogoScene from "./BrandLogoScene";
 import "../css/review-layout.css";
 
 // All wording and content come directly from the supplied homepage.
-export default function CreativeSearchHome(){
- return <div className="ct-review"><BrandLogoScene/><CreatorsTouchHome visualReview /></div>;
+export default function CreativeSearchHome({ blogPosts }){
+ return <div className="ct-review"><BrandLogoScene/><CreatorsTouchHome visualReview blogPosts={blogPosts} /></div>;
 }

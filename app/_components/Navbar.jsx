@@ -51,7 +51,7 @@ export default function Navbar() {
           </nav>
           <div className="mt-auto flex flex-wrap gap-6 pt-8">
             <a href="tel:+919885933339" className="font-mono text-[11px] tracking-[0.14em] uppercase text-ct-fg/42 no-underline">+91 98859 33339</a>
-            <a href="mailto:hello@creatorstouchglobal.com" className="font-mono text-[11px] tracking-[0.14em] uppercase text-ct-fg/42 no-underline">hello@creatorstouchglobal.com</a>
+            <a href="mailto:info@creatorstouchglobal.com" className="font-mono text-[11px] tracking-[0.14em] uppercase text-ct-fg/42 no-underline">info@creatorstouchglobal.com</a>
           </div>
         </div>
       )}

@@ -350,14 +350,14 @@ function ContactForm() {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
           Chat on WhatsApp
         </a>
-        {status === "error" && <span className="text-[13px] text-ct-pink">Something went wrong &mdash; email hello@creatorstouchglobal.com</span>}
+        {status === "error" && <span className="text-[13px] text-ct-pink">Something went wrong &mdash; email info@creatorstouchglobal.com</span>}
       </div>
       <p className="font-mono m-0 text-[10px] tracking-[0.12em] uppercase text-ct-fg/28">We usually respond within one business day.</p>
     </form>
   );
 }
 
-export default function CreatorsTouchHome({ visualReview = false } = {}) {
+export default function CreatorsTouchHome({ visualReview = false, blogPosts } = {}) {
   useEffect(() => initHomeFX({ logoSrc: "/assets/images/logo/creator-touch.png", disableLogo: visualReview }), [visualReview]);
 
   // Work section stacking card animation (same as services)
@@ -412,7 +412,10 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
 
   useEffect(() => {
     fetch("/api/reviews")
-      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error("not ok");
+        return r.json();
+      })
       .then(data => {
         if (data.reviews && data.reviews.length > 0) {
           const mapped = data.reviews.map(r => ({
@@ -835,13 +838,13 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
             </a>
           </div>
           <div data-stagger="1" className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {INSIGHTS.map(ins => (
-              <article key={ins.title}
-                className="flex flex-col border border-ct-fg/9 rounded-[20px] overflow-hidden bg-ct-card cursor-pointer transition-[transform,box-shadow] duration-[350ms] [transition-timing-function:cubic-bezier(.22,1,.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_72px_rgba(0,0,0,0.6)]">
+            {(blogPosts && blogPosts.length > 0 ? blogPosts : INSIGHTS).map(ins => (
+              <a key={ins.title} href={ins.slug ? `/blog/${ins.slug}` : "/blog"}
+                className="flex flex-col border border-ct-fg/9 rounded-[20px] overflow-hidden bg-ct-card cursor-pointer transition-[transform,box-shadow] duration-[350ms] [transition-timing-function:cubic-bezier(.22,1,.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_72px_rgba(0,0,0,0.6)] no-underline text-inherit">
                 {/* Cover image */}
                 <div className="aspect-video relative overflow-hidden">
-                  <img src={ins.cover} alt={ins.title} loading="lazy" className="w-full h-full object-cover block" />
-                  <span className="absolute top-3.5 left-3.5 text-[11px] font-medium tracking-[0.08em] uppercase px-4 py-1.5 rounded-full border backdrop-blur-[8px]" style={{ color: ins.color, borderColor: ins.color + "55", background: ins.color + "18" }}>{ins.cat}</span>
+                  {ins.cover && <img src={ins.cover} alt={ins.title} loading="lazy" className="w-full h-full object-cover block" />}
+                  <span className="absolute top-3.5 left-3.5 text-[11px] font-medium tracking-[0.08em] uppercase px-4 py-1.5 rounded-full border border-ct-fg/25 backdrop-blur-[8px] text-ct-fg/80 bg-ct-fg/8">{ins.cat}</span>
                 </div>
                 <div className="flex flex-col gap-3.5 p-6 flex-1">
                   <div className="flex items-center gap-2.5">
@@ -852,11 +855,11 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
                   <h3 className="m-0 text-[clamp(15px,1.5vw,18px)] font-normal leading-[1.35] tracking-[-0.02em]">{ins.title}</h3>
                   <p className="m-0 text-[13px] leading-[1.65] text-ct-fg/50">{ins.excerpt}</p>
                   <div className="mt-auto pt-4 border-t border-ct-fg/7 flex items-center gap-2">
-                    <span className="font-mono text-[9px] tracking-[0.14em] uppercase" style={{ color: ins.color }}>Read article</span>
-                    <span style={{ color: ins.color }}>→</span>
+                    <span className="font-mono text-[9px] tracking-[0.14em] uppercase text-ct-fg/60">Read article</span>
+                    <span className="text-ct-fg/60">→</span>
                   </div>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>
@@ -947,7 +950,7 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
             <div data-reveal="1" className="flex flex-col">
               {[
                 ["Call or WhatsApp", "+91 98859 33339", "tel:+919885933339"],
-                ["Email us", "hello@creatorstouchglobal.com", "mailto:hello@creatorstouchglobal.com"],
+                ["Email us", "info@creatorstouchglobal.com", "mailto:info@creatorstouchglobal.com"],
                 ["Find us", "Vijayawada, Andhra Pradesh", null],
               ].map(([lab, val, href]) => (
                 <div key={lab} className="flex flex-col gap-[5px] py-[18px] border-b border-ct-fg/14">

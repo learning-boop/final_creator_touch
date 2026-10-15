@@ -73,7 +73,7 @@ const SECTIONS = [
   },
   {
     heading: "11. Contact Us",
-    body: `If you have any questions, concerns, or requests regarding this Privacy Policy or how we handle your personal data, please contact us:\n\nCreators Touch Global\nVijayawada, Andhra Pradesh, India\nEmail: hello@creatorstouchglobal.com\nPhone: +91-98859-33339\nWebsite: creatorstouchglobal.com`,
+    body: `If you have any questions, concerns, or requests regarding this Privacy Policy or how we handle your personal data, please contact us:\n\nCreators Touch Global\nVijayawada, Andhra Pradesh, India\nEmail: info@creatorstouchglobal.com\nPhone: +91-98859-33339\nWebsite: creatorstouchglobal.com`,
   },
   {
     heading: "12. Changes to This Policy",
