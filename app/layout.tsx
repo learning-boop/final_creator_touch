@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Creators Touch Global is a digital studio in Vijayawada, India. Since 2008: web design, development, ecommerce, SEO and online marketing for  brands across retail, education, automotive, media and government.",
   keywords: [
-    "web design vijayawada",
+    "web design vijayawada ",
     "website design company vijayawada",
     "web development vijayawada",
     "ecommerce website design vijayawada",
