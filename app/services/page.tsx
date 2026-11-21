@@ -190,7 +190,7 @@ export default function ServicesPage() {
       <section style={S(`border-top:${HAIR};border-bottom:${HAIR};background:#0C0D10`)}>
         <div style={S("max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)")}>
           {[
-            { value: "17+", label: "Years of experience" },
+            { value: "20+", label: "Years of experience" },
             { value: "2000+", label: "Projects delivered" },
             { value: "5", label: "Countries served" },
             { value: "95+", label: "Avg. performance score" },

@@ -606,7 +606,7 @@ export const INDIVIDUAL_SERVICES: IndividualService[] = [
     shortDesc: "Rank higher on Google — organic traffic that compounds month after month.",
     longDesc: "We optimise your website to appear at the top of Google search results for the keywords your customers are actually searching. From technical SEO and on-page optimisation to content strategy and link building, we build a system that delivers compounding organic traffic.",
     tagline: "Dominate Google Search Results — We Make Sure Your Customers Find You First",
-    aboutUs: "With 17+ years of experience, Creators Touch Global has helped over 2000 businesses rank on the first page of Google. We built Meditron CDC's website to rank for 40+ keywords on Google's first page. We know what works — because we have done it hundreds of times.",
+    aboutUs: "With 20+ years of experience, Creators Touch Global has helped over 2000 businesses rank on the first page of Google. We built Meditron CDC's website to rank for 40+ keywords on Google's first page. We know what works — because we have done it hundreds of times.",
     benefits: [
       "Comprehensive keyword research for your industry",
       "On-page SEO with optimised titles, meta tags, and headers",

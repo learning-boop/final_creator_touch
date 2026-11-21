@@ -88,7 +88,7 @@ function IndividualServicePage({ service }: { service: IndividualService }) {
             Why Creators Touch
           </span>
           <h2 className="m-0 mb-6 text-[clamp(28px,4vw,48px)] font-medium tracking-[-0.04em]">
-            17 Years. 2000+ Brands.{" "}
+            20+ Years. 2000+ Brands.{" "}
             <em className="font-serif italic font-normal" style={{ color: service.color }}>One Standard.</em>
           </h2>
           <p className="m-0 mb-10 text-[17px] leading-[1.75] text-ct-fg/60 max-w-[640px]">
@@ -97,7 +97,7 @@ function IndividualServicePage({ service }: { service: IndividualService }) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { value: "2000+", label: "Brands served" },
-              { value: "17+", label: "Years of experience" },
+              { value: "20+", label: "Years of experience" },
               { value: "5", label: "Countries" },
               { value: "100%", label: "In-house team" },
             ].map((s) => (

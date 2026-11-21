@@ -199,7 +199,7 @@ export default function ContactPage() {
             <div className="grid grid-cols-3 gap-4">
               {[
                 { value: "2000+", label: "Brands served" },
-                { value: "17+", label: "Years experience" },
+                { value: "20+", label: "Years experience" },
                 { value: "<24h", label: "Response time" },
               ].map(s => (
                 <div key={s.label} className="text-center p-4 bg-ct-card rounded-xl border border-ct-fg/6">

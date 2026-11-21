@@ -10,9 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const HERO_HEADLINES = [
-  "We create and grow digital brands people cannot ignore.",
-  "Strategy, identity and content that demand attention.",
-  "We turn bold ideas into brands the world remembers.",
+  "We Build Your Website. We Help Your Business Grow.",
 ];
 
 // Repeated Tailwind class patterns
@@ -44,7 +42,6 @@ const CLIENTS = [
   ["Fillers Skin", "Fillers-Skin-dark-theme-HQ.png"],
   ["Aesthetic Icon", "Aesthetic-Icon-dark-theme-HQ.png"],
   ["Botox Newcastle", "Botox-Newcastle-dark-theme-HQ.png"],
-  ["Razorpay", "ChatGPT Image Sep 22, 2026, 01_41_04 PM.png"],
   ["Jobyatra India", "Jobyatra-India-dark-theme-HQ.png"],
   ["Aayush Hospitals", "Aayush-Hospitals-dark-theme-HQ.webp"],
   ["Kpetz", "Kpetz-dark-theme-HQ.png"],
@@ -435,7 +432,8 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
     if (!isDeleting) {
       if (heroText.length < headline.length) {
         timeout = setTimeout(() => setHeroText(headline.slice(0, heroText.length + 1)), 50);
-      } else {
+      } else if (HERO_HEADLINES.length > 1) {
+        // Only cycle when there is more than one headline; a single headline types once and stays.
         timeout = setTimeout(() => setIsDeleting(true), 2000);
       }
     } else {
@@ -483,14 +481,20 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
         </h1>
         <div data-reveal="1" className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-5 md:gap-10 mt-8 md:mt-[72px] pt-5 md:pt-[26px] border-t border-ct-fg/10">
           <div className="flex flex-wrap gap-4 gap-x-6 md:gap-12">
-            {[["17", " yrs", "Building brands", "17 yrs"], ["2000", "+", "Clients said yes", "2000+"], ["5", "", "Core disciplines", "05", "2"]].map(([n, suf, lab, txt, pad]) => (
+            {[["20", "+ yrs", "Building brands", "20+ yrs"], ["2000", "+", "Clients said yes", "2000+"], ["5", "", "Core disciplines", "05", "2"]].map(([n, suf, lab, txt, pad]) => (
               <div key={lab} className="flex flex-col gap-[7px]">
                 <span data-count={n} data-suffix={suf || undefined} data-pad={pad} className="text-[22px] md:text-[26px] font-medium tracking-[-0.04em] leading-none">{txt}</span>
                 <span className="font-mono text-[9px] md:text-[10px] tracking-[0.16em] uppercase text-ct-fg/42">{lab}</span>
               </div>
             ))}
           </div>
-          <p className="m-0 text-sm md:text-[17px] leading-[1.55] md:leading-[1.5] text-ct-fg/60 max-w-full md:max-w-[460px] justify-self-start md:justify-self-end">Strategy, identity, content and engineering under one roof. <span className="text-ct-fg">We make those first seconds impossible to ignore.</span></p>
+          <div className="flex flex-col items-start gap-5 md:gap-6 max-w-full md:max-w-[480px] justify-self-start md:justify-self-end">
+            <p className="m-0 text-[15px] md:text-[17px] leading-[1.55] md:leading-[1.5] text-ct-fg/70">From creating your website to promoting your business on <span className="text-ct-fg">Google, Facebook and Instagram</span>, we help you reach more customers and generate more sales enquiries.</p>
+            <a href="/contact" className="inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[linear-gradient(90deg,#FF3D8F_0%,#b44bdf_50%,#29A8DC_100%)] shadow-[0_14px_44px_rgba(255,61,143,0.35)] text-white text-[15px] md:text-base font-medium tracking-[-0.02em] transition-[transform,opacity] duration-200 hover:-translate-y-0.5 active:scale-[0.97]">
+              Get a Free Consultation
+              <span className="w-9 h-9 rounded-full bg-white/20 inline-flex items-center justify-center text-[15px] shrink-0" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
         <div className="hidden md:flex items-center gap-2.5 mt-8 self-start">
           <div className="w-px h-9 bg-[linear-gradient(to_bottom,rgba(244,243,241,0),rgba(244,243,241,0.4))] animate-[ct-pulse_2s_ease-in-out_infinite]" />
@@ -502,16 +506,16 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
       <div className="relative z-[1] px-[18px] py-10 md:px-7 border-b border-ct-fg/10 bg-[rgba(8,9,10,0.78)]">
         <div data-stagger="1" className="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-5">
           {[
-            { img: "/assets/images/disciplines/strategy-ai.png", label: "Strategy & AI", sub: "Data-led plans that find the fastest path to growth." },
-            { img: "/assets/images/disciplines/development.png", label: "Development", sub: "Fast, accessible code — Next.js, Shopify, WordPress." },
-            { img: "/assets/images/disciplines/branding-content.png", label: "Branding & Content", sub: "Identity, copy and visuals that stop the scroll." },
-            { img: "/assets/images/disciplines/seo-marketing.png", label: "SEO & Marketing", sub: "Show up where customers are already looking." },
+            { img: "/assets/images/disciplines/development.png", label: "Websites & Online Stores", sub: "We build websites and online stores that help customers contact you or buy your products." },
+            { img: "/assets/images/disciplines/seo-marketing.png", label: "Google & Social Media Marketing", sub: "Reach more customers through Google, Facebook and Instagram." },
+            { img: "/assets/images/disciplines/branding-content.png", label: "Branding & Creative Design", sub: "We create logos, posters and videos that help people recognise your business." },
+            { img: "/assets/images/disciplines/strategy-ai.png", label: "Business Growth & AI", sub: "Save time with smart tools that help manage customer enquiries and daily work." },
           ].map(d => (
             <div key={d.label} className="group/disc flex flex-col md:flex-row items-center md:items-center gap-2.5 md:gap-[18px] p-[18px] md:p-[24px_22px] border border-ct-fg/8 rounded-2xl bg-ct-card text-center md:text-left transition-[border-color,transform] duration-300 hover:border-ct-fg/22 hover:-translate-y-1">
               <img src={d.img} alt={d.label} loading="lazy" className="w-11 h-11 md:w-14 md:h-14 object-contain block shrink-0 drop-shadow-[0_6px_18px_rgba(0,0,0,0.4)] transition-transform duration-[350ms] [transition-timing-function:cubic-bezier(.22,1,.36,1)] group-hover/disc:scale-[1.08]" />
               <div className="flex flex-col gap-1 min-w-0">
                 <h3 className="m-0 text-[13px] md:text-[15px] font-medium tracking-[-0.02em]">{d.label}</h3>
-                <p className="m-0 text-[11px] md:text-xs leading-[1.5] text-ct-fg/42 hidden md:block">{d.sub}</p>
+                <p className="m-0 text-[11px] md:text-xs leading-[1.5] text-ct-fg/55">{d.sub}</p>
               </div>
             </div>
           ))}
@@ -524,7 +528,7 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
           <div className="flex flex-col gap-9">
             <p data-reveal="1" className={EYE}>01 &mdash; Our story</p>
             <h2 data-reveal="1" className={`${H2} text-[clamp(34px,4vw,60px)]`}>
-              17 years building businesses people{" "}
+              20 years building businesses people{" "}
               <em className="font-serif italic font-normal text-ct-pink">trust.</em>
             </h2>
             <p data-reveal="1" className={`${BODY} max-w-[480px]`}>
@@ -534,7 +538,7 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
               One team &mdash; strategy, design, marketing and technology all under one roof. No handoffs. No gaps. No intent lost between departments.
             </p>
             <div data-reveal="1" data-reveal-delay="160" className="flex flex-wrap gap-4 gap-x-6 md:gap-10 pt-8 border-t border-ct-fg/14">
-              {[["17+", "Years of experience"], ["2000+", "Clients across 5 countries"], ["5", "Core disciplines"]].map(([n, l]) => (
+              {[["20+", "Years of experience"], ["2000+", "Clients across 5 countries"], ["5", "Core disciplines"]].map(([n, l]) => (
                 <div key={l} className="flex flex-col gap-1.5">
                   <span className="text-[28px] md:text-[38px] font-medium tracking-[-0.04em] leading-none">{n}</span>
                   <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-ct-fg/40 leading-[1.5]">{l}</span>

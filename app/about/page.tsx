@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About — Creators Touch Global",
   description:
-    "17+ years of helping Indian businesses look credible, grow digitally, and compete globally. Learn who we are and why we care.",
+    "20+ years of helping Indian businesses look credible, grow digitally, and compete globally. Learn who we are and why we care.",
   alternates: { canonical: "https://creatorstouchglobal.com/about" },
   keywords: ["about creators touch", "digital studio vijayawada", "web design agency india", "creators touch team", "M.S. Hari Krishna"],
   openGraph: {
     title: "About — Creators Touch Global",
-    description: "17+ years of helping Indian businesses look credible, grow digitally, and compete globally.",
+    description: "20+ years of helping Indian businesses look credible, grow digitally, and compete globally.",
     url: "https://creatorstouchglobal.com/about",
     siteName: "Creators Touch Global",
     type: "website",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "About — Creators Touch Global",
-    description: "17+ years of helping Indian businesses look credible, grow digitally, and compete globally.",
+    description: "20+ years of helping Indian businesses look credible, grow digitally, and compete globally.",
   },
 };
 
@@ -38,7 +38,7 @@ function S(css: string): React.CSSProperties {
 }
 
 const STATS = [
-  { value: "17+", label: "Years in business" },
+  { value: "20+", label: "Years in business" },
   { value: "2000+", label: "Projects delivered" },
   { value: "12+", label: "Industries served" },
   { value: "3", label: "Countries active" },
