@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 
 const SOCIALS = [
   {
@@ -51,6 +52,10 @@ function FooterLink({ href, label }) {
 }
 
 export default function Footer() {
+  // The embedded Sanity Studio takes the full screen.
+  const pathname = usePathname();
+  if (pathname?.startsWith("/studio")) return null;
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: `.foot-roll-wrap:hover .foot-roll-inner{transform:translateY(-50%)}` }} />

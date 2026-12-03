@@ -45,15 +45,14 @@ function ContactForm() {
         message: fields.message || "No message",
       }, EMAILJS_PUBLIC_KEY);
 
-      const { sanityClient } = await import("@/lib/sanity");
-      await sanityClient.create({
-        _type: "contactSubmission",
+      // Save to Sanity via /api/contact.php (the write token stays on the server).
+      const { saveContactSubmission } = await import("@/lib/save-contact");
+      await saveContactSubmission({
         name: fields.name.trim(),
         email: fields.email.trim().toLowerCase(),
-        phone: phone,
+        phone: fields.phone.trim() ? phone : null,
         needs: fields.needs,
         message: fields.message.trim() || null,
-        submittedAt: new Date().toISOString(),
       });
 
       setStatus("sent");

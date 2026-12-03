@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { INDIVIDUAL_SERVICES } from "@/app/_data/individual-services";
-import { BLOG_POSTS } from "@/app/_data/blog-posts";
+import { getLatestPostCards } from "@/lib/sanity-queries";
 import { CASE_STUDIES } from "@/app/_data/case-studies";
 
 export const metadata: Metadata = {
@@ -24,7 +24,16 @@ const CORE_PAGES = [
   { href: "/sitemap-links", label: "All Pages Directory" },
 ];
 
-export default function SitemapLinksPage() {
+export default async function SitemapLinksPage() {
+  const BLOG_POSTS = (await getLatestPostCards(500)).map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    cat: p.category,
+    color: p.coverColor,
+    date: p.publishedAt
+      ? new Date(p.publishedAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })
+      : "",
+  }));
   const totalPages = CORE_PAGES.length + INDIVIDUAL_SERVICES.length + CASE_STUDIES.length + BLOG_POSTS.length;
 
   return (

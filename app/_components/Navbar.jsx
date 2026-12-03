@@ -18,6 +18,9 @@ export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
+  // The embedded Sanity Studio takes the full screen.
+  if (pathname?.startsWith("/studio")) return null;
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: `

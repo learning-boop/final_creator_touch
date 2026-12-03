@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { getAllPublishedPosts } from "@/lib/sanity-queries";
+import { getLatestPostCards } from "@/lib/sanity-queries";
+import BlogGrid from "./_components/BlogGrid";
+import { HAIR, MONO, PAGE, S, SERIF } from "./_components/blog-style";
 
 export const metadata: Metadata = {
   title: "Blog — Creators Touch Global",
@@ -22,32 +24,12 @@ export const metadata: Metadata = {
   },
 };
 
-const MONO = "font-family:'Geist Mono',monospace";
-const SERIF = "font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400";
-const HAIR = "1px solid rgba(244,243,241,0.10)";
-
-function S(css: string): React.CSSProperties {
-  const o: Record<string, string> = {};
-  css.split(";").forEach((d) => {
-    const i = d.indexOf(":");
-    if (i < 0) return;
-    const k = d.slice(0, i).trim();
-    const v = d.slice(i + 1).trim();
-    if (k) o[k.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = v;
-  });
-  return o as React.CSSProperties;
-}
-
-function formatDate(d: string | null) {
-  if (!d) return "";
-  return new Date(d).toLocaleDateString("en-US", { month: "short", year: "numeric" });
-}
-
 export default async function BlogPage() {
-  const posts = await getAllPublishedPosts();
+  // Built into the HTML (for Google and first paint); BlogGrid then refreshes it live from Sanity.
+  const posts = await getLatestPostCards(500);
 
   return (
-    <div style={S("background:#08090A;color:#F4F3F1;font-family:Geist,Arial,sans-serif;min-height:100vh;overflow-x:hidden")}>
+    <div style={S(PAGE)}>
 
       {/* Hero */}
       <section style={S("padding:96px 28px 72px;border-bottom:" + HAIR)}>
@@ -66,37 +48,7 @@ export default async function BlogPage() {
 
       {/* Post grid */}
       <div style={S("max-width:1100px;margin:0 auto;padding:72px 28px")}>
-        <div style={S("display:grid;grid-template-columns:repeat(3,1fr);gap:28px")} className="blog-grid">
-          {posts.map((post) => (
-            <a
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              style={S("display:flex;flex-direction:column;border:1px solid rgba(244,243,241,0.09);border-radius:20px;overflow:hidden;background:#0E0F12;text-decoration:none;color:#F4F3F1;transition:border-color .3s ease,transform .3s ease")}
-              className="blog-card"
-            >
-              {/* Cover image */}
-              <div style={S("aspect-ratio:16/9;position:relative;overflow:hidden")}>
-                {post.coverImage && <img src={post.coverImage} alt={post.title} loading="lazy" style={S("width:100%;height:100%;object-fit:cover;display:block")} />}
-                <span style={{ ...S("position:absolute;top:14px;left:14px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:6px 16px;border-radius:100px;border:1px solid;backdrop-filter:blur(8px)"), color: post.coverColor ?? undefined, borderColor: (post.coverColor ?? "") + "55", background: (post.coverColor ?? "") + "18" }}>{post.category}</span>
-              </div>
-
-              {/* Content */}
-              <div style={S("display:flex;flex-direction:column;gap:14px;padding:24px;flex:1")}>
-                <div style={S("display:flex;align-items:center;gap:10px")}>
-                  <span style={S(`${MONO};font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,243,241,0.35)`)}>{formatDate(post.publishedAt)}</span>
-                  <span style={S("width:2px;height:2px;border-radius:50%;background:rgba(244,243,241,0.22)")} />
-                  <span style={S(`${MONO};font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(244,243,241,0.35)`)}>{post.readTime} read</span>
-                </div>
-                <h2 style={S("margin:0;font-size:clamp(15px,1.5vw,18px);font-weight:400;line-height:1.35;letter-spacing:-0.02em")}>{post.title}</h2>
-                <p style={S("margin:0;font-size:13px;line-height:1.65;color:rgba(244,243,241,0.5)")}>{post.excerpt}</p>
-                <div style={S("margin-top:auto;padding-top:16px;border-top:1px solid rgba(244,243,241,0.07);display:flex;align-items:center;gap:8px")}>
-                  <span style={{ ...S(`${MONO};font-size:9px;letter-spacing:0.14em;text-transform:uppercase`), color: post.coverColor ?? undefined }}>Read article</span>
-                  <span style={{ color: post.coverColor ?? undefined }}>&rarr;</span>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
+        <BlogGrid initialPosts={posts} />
       </div>
 
       {/* CTA strip */}

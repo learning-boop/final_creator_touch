@@ -1,17 +1,25 @@
 /**
  * Seed script: populates Sanity with the blog posts.
  *
- * Run with:  npx tsx lib/seed-sanity-blogs.ts
+ * Run with:  npx tsx --env-file=.env.local lib/seed-sanity-blogs.ts
  */
 
 import { createClient } from "@sanity/client";
 
+import { apiVersion, dataset, projectId } from "../sanity/env";
+
+const token = process.env.SANITY_API_WRITE_TOKEN;
+if (!token) {
+  console.error("Missing SANITY_API_WRITE_TOKEN. Add it to .env.local and run with --env-file=.env.local");
+  process.exit(1);
+}
+
 const client = createClient({
-  projectId: "15ibs2d7",
-  dataset: "production",
-  apiVersion: "2024-01-01",
+  projectId,
+  dataset,
+  apiVersion,
   useCdn: false,
-  token: "skciP10gJeaPJ4A7VxpHLm2TQmGs6NrZj8XPepFBMw6IQybQgZAVEoXGSS4Ub87DGcgHV00Foejj5grQflppqxClyizZEuWhYzTWtKL8WThPrEJwZIDtb2SikddfKrIaBt9uf7V8GeKdJ3InhQ3b0rfPMGafuAPU6VLyv8Im3OhLVdEERdJj",
+  token,
 });
 
 // Helper: convert plain text paragraphs to Sanity block content

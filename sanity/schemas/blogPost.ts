@@ -68,9 +68,11 @@ export default defineType({
     }),
     defineField({
       name: "published",
-      title: "Published",
+      title: "Show on website",
       type: "boolean",
-      initialValue: false,
+      description:
+        "Must be ON for this post to appear on creatorstouchglobal.com. Turn OFF to hide a post without deleting it. (You still need to click Publish.)",
+      initialValue: true,
     }),
     defineField({
       name: "publishedAt",

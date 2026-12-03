@@ -5,6 +5,7 @@ import "../css/home.css";
 import { initHomeFX } from "./home-fx";
 import ServicesSection from "../services/ServicesSection";
 import gsap from "gsap";
+import { fetchLivePosts, toInsightCard } from "@/lib/blog";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -49,6 +50,12 @@ const CLIENTS = [
 ].map(([name, f]) => ({ name, logo: "/assets/images/clients/" + f }));
 
 const PROJECTS = [
+  {
+    title: "Amrutha Raagalaya", category: "Education · Music Academy", year: "2026", tag: "Web + Brand",
+    desc: "A Carnatic music academy in Guntur teaching every age group — a warm, tradition-rooted website that showcases classes and programs and turns visitors into enquiries.",
+    img: "/assets/images/projects/amrutha-raagalaya/screen-1.png",
+    url: "https://www.armusic.art"
+  },
   {
     title: "Jobyatra India", category: "Recruitment · Job Portal", year: "2025", tag: "Web + Platform",
     desc: "India's flagship online job mela platform — connecting job seekers with recruiters through hiring campaigns, profile screening, and interview scheduling at scale.",
@@ -263,16 +270,14 @@ function ContactForm() {
         message: fields.message || "No message",
       }, EMAILJS_PUBLIC_KEY);
 
-      // 2. Save to Sanity
-      const { sanityClient } = await import("@/lib/sanity");
-      await sanityClient.create({
-        _type: "contactSubmission",
+      // 2. Save to Sanity via /api/contact.php (the write token stays on the server)
+      const { saveContactSubmission } = await import("@/lib/save-contact");
+      await saveContactSubmission({
         name: fields.name.trim(),
         email: fields.email.trim().toLowerCase(),
         phone: fields.phone.trim() || null,
         needs: fields.needs,
         message: fields.message.trim() || null,
-        submittedAt: new Date().toISOString(),
       });
 
       setStatus("sent");
@@ -354,7 +359,20 @@ function ContactForm() {
   );
 }
 
-export default function CreatorsTouchHome({ visualReview = false } = {}) {
+const NO_BUILT_SLUGS = [];
+
+export default function CreatorsTouchHome({ visualReview = false, insights, builtBlogSlugs = NO_BUILT_SLUGS } = {}) {
+  // Blog cards: built from Sanity in app/page.tsx, then refreshed live on every visit.
+  // The static INSIGHTS list is only a last-resort fallback.
+  const [liveInsights, setLiveInsights] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    fetchLivePosts(6).then((posts) => {
+      if (alive && posts && posts.length) setLiveInsights(posts.map((p) => toInsightCard(p, builtBlogSlugs)));
+    });
+    return () => { alive = false; };
+  }, [builtBlogSlugs]);
+  const insightCards = liveInsights || (insights && insights.length ? insights : INSIGHTS);
   useEffect(() => initHomeFX({ logoSrc: "/assets/images/logo/creator-touch.png", disableLogo: visualReview }), [visualReview]);
 
   // Work section stacking card animation (same as services)
@@ -839,19 +857,19 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
             </a>
           </div>
           <div data-stagger="1" className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {INSIGHTS.map(ins => (
-              <article key={ins.title}
-                className="flex flex-col border border-ct-fg/9 rounded-[20px] overflow-hidden bg-ct-card cursor-pointer transition-[transform,box-shadow] duration-[350ms] [transition-timing-function:cubic-bezier(.22,1,.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_72px_rgba(0,0,0,0.6)]">
+            {insightCards.map(ins => (
+              <a key={ins.href || ins.title} href={ins.href || "/blog"}
+                className="flex flex-col no-underline text-inherit border border-ct-fg/9 rounded-[20px] overflow-hidden bg-ct-card cursor-pointer transition-[transform,box-shadow] duration-[350ms] [transition-timing-function:cubic-bezier(.22,1,.36,1)] hover:-translate-y-2 hover:shadow-[0_28px_72px_rgba(0,0,0,0.6)]">
                 {/* Cover image */}
                 <div className="aspect-video relative overflow-hidden">
-                  <img src={ins.cover} alt={ins.title} loading="lazy" className="w-full h-full object-cover block" />
+                  {ins.cover && <img src={ins.cover} alt={ins.title} loading="lazy" className="w-full h-full object-cover block" />}
                   <span className="absolute top-3.5 left-3.5 text-[11px] font-medium tracking-[0.08em] uppercase px-4 py-1.5 rounded-full border backdrop-blur-[8px]" style={{ color: ins.color, borderColor: ins.color + "55", background: ins.color + "18" }}>{ins.cat}</span>
                 </div>
                 <div className="flex flex-col gap-3.5 p-6 flex-1">
                   <div className="flex items-center gap-2.5">
                     <span className={LABEL_SM}>{ins.date}</span>
-                    <span className="w-0.5 h-0.5 rounded-full bg-ct-fg/22" />
-                    <span className={LABEL_SM}>{ins.read} read</span>
+                    {ins.read && <span className="w-0.5 h-0.5 rounded-full bg-ct-fg/22" />}
+                    {ins.read && <span className={LABEL_SM}>{ins.read} read</span>}
                   </div>
                   <h3 className="m-0 text-[clamp(15px,1.5vw,18px)] font-normal leading-[1.35] tracking-[-0.02em]">{ins.title}</h3>
                   <p className="m-0 text-[13px] leading-[1.65] text-ct-fg/50">{ins.excerpt}</p>
@@ -860,7 +878,7 @@ export default function CreatorsTouchHome({ visualReview = false } = {}) {
                     <span style={{ color: ins.color }}>→</span>
                   </div>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </div>

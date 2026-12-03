@@ -1,4 +1,6 @@
 import CreatorsTouchHome from "./_components/home/CreativeSearchHome";
+import { getAllPostSlugs, getLatestPostCards } from "@/lib/sanity-queries";
+import { toInsightCard } from "@/lib/blog";
 
 export const metadata = {
   title: "Creators Touch Global — Web Design, Development & SEO, Vijayawada",
@@ -22,6 +24,10 @@ export const metadata = {
   },
 };
 
-export default function Page() {
-  return <CreatorsTouchHome />;
+export default async function Page() {
+  // Latest blog posts from Sanity for the "Insights & Inspires" section.
+  // Built in for Google and first paint; the homepage then refreshes this list live from Sanity.
+  const [posts, builtBlogSlugs] = await Promise.all([getLatestPostCards(6), getAllPostSlugs()]);
+  const insights = posts.map((p) => toInsightCard(p, builtBlogSlugs));
+  return <CreatorsTouchHome insights={insights} builtBlogSlugs={builtBlogSlugs} />;
 }

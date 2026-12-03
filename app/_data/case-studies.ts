@@ -576,6 +576,40 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     color: "#08090A",
     accentColor: "#6B4FA0",
+    nextSlug: "amrutha-raagalaya",
+  },
+  {
+    slug: "amrutha-raagalaya",
+    client: "Amrutha Raagalaya",
+    url: "https://www.armusic.art",
+    year: "2026",
+    category: "Education · Music Academy",
+    tagline: "Where voices are carved by the sacred art of Carnatic sangeetham.",
+    summary:
+      "Amrutha Raagalaya is a Carnatic music academy in Guntur offering classes for every age group — from little ones of 4 to grown-up beginners — along with devotional music programs for temples, weddings and traditional functions. We designed and built a website that honours the tradition while making it easy for families to enquire and enrol.",
+    challenge:
+      "Parents and adult learners choosing a music teacher want to feel the warmth, discipline and authenticity of the classroom before they ever visit. The website had to carry the reverence of Carnatic tradition, explain classes and programs clearly, and turn interest into enquiries — without feeling dated.",
+    approach: [
+      "Tradition-led design: A warm ivory, maroon and gold palette with classical serif typography — reflecting the sacred, devotional character of Carnatic music.",
+      "Clear class & program pages: Dedicated sections for Carnatic classes, devotional programs, and why Carnatic music matters — so families know exactly what's on offer.",
+      "Trust building: Teacher-first imagery, gallery and testimonials that show students performing at temples and devotional festivals.",
+      "Enquiry flow: Prominent WhatsApp enquiry and 'Book a Program' calls to action, with reassurance points like trial classes and no prior knowledge needed.",
+    ],
+    outcome:
+      "The website gives Amrutha Raagalaya a polished digital home that reflects the academy's tradition and makes it simple for new students and families to enquire about classes and programs.",
+    services: ["Website Design", "Development", "Brand Identity", "SEO"],
+    results: [
+      { label: "Age groups", value: "4 to adult" },
+      { label: "WhatsApp enquiry", value: "Yes" },
+      { label: "Mobile-first", value: "Yes" },
+      { label: "Status", value: "Live" },
+    ],
+    images: {
+      hero: "/assets/images/projects/amrutha-raagalaya/screen-1.png",
+      screens: [],
+    },
+    color: "#08090A",
+    accentColor: "#B8862F",
     nextSlug: "threadlift",
   },
 ];
